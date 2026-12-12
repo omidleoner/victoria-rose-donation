@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d13">
+  <title>Victoria Rose | Support</title>
+  <style>
+    :root{--bg:#100d13;--panel:#1b1520;--pink:#f08ab8;--pink2:#ffc0d9;--muted:#b9aeba;--line:#3a2937}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#382033 0%,var(--bg) 58%);color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;display:grid;place-items:center;padding:28px 16px}
+    .wrap{width:min(100%,480px)}
+    .card{background:linear-gradient(160deg,rgba(42,29,43,.98),rgba(22,17,25,.98));border:1px solid var(--line);border-radius:28px;padding:34px 26px;box-shadow:0 24px 80px #0008;text-align:center}
+    .avatar{width:76px;height:76px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:linear-gradient(135deg,#f6a4c7,#7e4266);color:#24121d;font-family:Georgia,serif;font-size:30px;font-weight:700;box-shadow:0 0 0 6px #ffffff0a}
+    .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:10px;color:var(--pink2);font-weight:700}
+    h1{font-family:Georgia,'Times New Roman',serif;font-size:38px;font-weight:500;margin:10px 0 4px}
+    .handle{color:var(--muted);font-size:14px}
+    .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:26px 0}
+    h2{font-size:20px;margin:0 0 10px}
+    p{color:#d8cbd6;line-height:1.65;font-size:14px;margin:0 auto;max-width:350px}
+    .donate{display:block;text-decoration:none;background:linear-gradient(135deg,#f5a1c6,#df6f9e);color:#27121e;font-weight:800;border-radius:16px;padding:16px;margin:24px 0 12px}
+    .network{display:inline-flex;align-items:center;gap:8px;color:var(--pink2);font-size:12px;border:1px solid #71465e;border-radius:999px;padding:8px 12px;margin-top:8px}
+    .address-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin:20px 0 8px}
+    .address{word-break:break-all;background:#100d13;border:1px solid var(--line);border-radius:12px;padding:13px;color:#fff;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+    button{width:100%;border:1px solid #9a5d7b;background:#2c1d2b;color:#ffe5f0;padding:13px;border-radius:12px;font-weight:700;font-size:14px;margin-top:10px;cursor:pointer}
+    button:hover{background:#3a2538}
+    .note{font-size:11px;color:#a99aa8;margin-top:18px}
+    footer{font-size:11px;color:#847784;text-align:center;margin:16px 0}
+    @media(max-width:380px){.card{padding:28px 18px}h1{font-size:33px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="avatar" aria-hidden="true">VR</div>
+      <div class="eyebrow">A little support means a lot</div>
+      <h1>Victoria Rose</h1>
+      <div class="handle">@Victoriarose.200</div>
+      <div class="rule"></div>
+      <h2>Support my content ♡</h2>
+      <p>If you enjoy what I create, you can support me with a voluntary USDT donation. Thank you for being here!</p>
+      <div class="network">USDT&nbsp; · &nbsp;TRON (TRC20)</div>
+      <div class="address-label">My USDT receiving address</div>
+      <div class="address" id="wallet">ADD_YOUR_CONFIRMED_TRON_USDT_ADDRESS_HERE</div>
+      <button type="button" id="copy">Copy wallet address</button>
+      <p class="note">Please send USDT on the TRON (TRC20) network only. Sending another asset or using another network may result in permanent loss.</p>
+    </section>
+    <footer>Thank you for supporting Victoria Rose.</footer>
+  </main>
+  <script>
+    const button = document.getElementById('copy');
+    button.addEventListener('click', async () => {
+      const address = document.getElementById('wallet').textContent.trim();
+      if (address.startsWith('ADD_')) {
+        button.textContent = 'Wallet address not added yet';
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(address);
+        button.textContent = 'Copied!';
+        setTimeout(() => button.textContent = 'Copy wallet address', 1800);
+      } catch {
+        button.textContent = 'Please select and copy the address above';
+      }
+    });
+  </script>
+</body>
+</html>
